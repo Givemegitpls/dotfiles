@@ -186,8 +186,8 @@ exec_once = ["mmsg dispatch setkeymode,master"]
 "SUPER+SHIFT+btn_left" = "moveresize,curresize"
 
 [switchbind.common]
-"fold" = "spawn,~/.scripts/laptop/eDPower.sh"
-"unfold" = "spawn_shell,wlr-randr --output eDP-1 --on"
+"lid_on" = "spawn,~/.scripts/laptop/eDPower.sh"
+"lid_off" = "spawn_shell,wlr-randr --output eDP-1 --on"
 
 [gesturebind.scroller]
 "none+right+3" = "focusdir,left"
