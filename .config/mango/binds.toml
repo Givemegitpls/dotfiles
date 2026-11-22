@@ -20,7 +20,7 @@ exec_once = ["mmsg dispatch setkeymode,master"]
 
 # exit
 "SUPER+m" = "spawn,$HOME/.config/rofi/scripts/power-menu/entrypoint.sh"
-"SUPER+c" = "killclient"
+"SUPER+SHIFT+c" = "smartkillclient"
 "XF86PowerOff" = "spawn,$HOME/.config/rofi/scripts/power-menu/entrypoint.sh"
 
 # multimedia binds
