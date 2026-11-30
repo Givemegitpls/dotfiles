@@ -265,10 +265,10 @@ rg poetry .gitlab-ci.yml
 
 ### CI using image build / linters components
 
-If the pipeline builds the image and runs linters through CI components (see
-the `gitlab-ci` skill) and contains **no** `poetry` commands, nothing needs to
-change — the components work in their own images, independent of the project's
-package manager. This is the common case and the ideal target state.
+If the pipeline builds the image and runs linters through CI components and
+contains **no** `poetry` commands, nothing needs to change — the components
+work in their own images, independent of the project's package manager. This
+is the common case and the ideal target state.
 
 ### CI with inline Poetry commands
 
