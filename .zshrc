@@ -127,7 +127,9 @@ function choose_session() {
   fi
 }
 
-if uwsm check may-start &> /dev/null; then
+# uwsm sets UWSM_FINALIZE_VARNAMES once the session is up; then there is
+# nothing to start, and `uwsm` is a Python script (~100 ms) — skip the check.
+if [[ -z $UWSM_FINALIZE_VARNAMES ]] && uwsm check may-start &> /dev/null; then
   choose_session
 fi
 
