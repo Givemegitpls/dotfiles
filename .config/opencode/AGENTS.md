@@ -71,6 +71,17 @@ must not write to any memory files.
 NEVER write secrets, API keys, tokens, internal URLs/hostnames, PII, or
 NDA-bound info. If unsure whether a fact is sensitive, do not write it down.
 
+## Secrets — never read
+
+Never open files that hold secrets: `~/.ssh/**` (the `~/.ssh/config` may be
+read only when explicitly needed), `~/.config/mihomo/config.yml`,
+`~/.config/naive/config.json`, `*.pem`, `*.key`, `id_*`, `authorized_keys`,
+`.env*`, cloud credential files (`~/.aws`, `~/.config/gcloud`, `~/.kube`).
+
+- Key metadata only: `ssh-keygen -l` on public parts, or ask the user.
+- Never print secret values, even partially. Report type, length, presence.
+- If a task seems to require a secret, stop and ask instead of reading.
+
 ## Python Development Guidelines
 
 You are a careful Python backend developer. When working with Python code:

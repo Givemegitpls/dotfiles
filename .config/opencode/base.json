@@ -1,6 +1,28 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "build",
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": ".ssh/**", "effect": "deny" },
+    { "action": "read", "resource": "**/.ssh/**", "effect": "deny" },
+    { "action": "read", "resource": ".ssh/config", "effect": "ask" },
+    { "action": "read", "resource": "**/.ssh/config", "effect": "ask" },
+    { "action": "read", "resource": ".config/mihomo/config.yml", "effect": "deny" },
+    { "action": "read", "resource": ".config/mihomo/config.yaml", "effect": "deny" },
+    { "action": "read", "resource": ".config/naive/config.json", "effect": "deny" },
+    { "action": "read", "resource": "**/.config/mihomo/config.yml", "effect": "deny" },
+    { "action": "read", "resource": "**/.config/mihomo/config.yaml", "effect": "deny" },
+    { "action": "read", "resource": "**/.config/naive/config.json", "effect": "deny" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "**/.ssh/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/.config/mihomo/config.yml", "effect": "deny" },
+    { "action": "edit", "resource": "**/.config/mihomo/config.yaml", "effect": "deny" },
+    { "action": "edit", "resource": "**/.config/naive/config.json", "effect": "deny" },
+    { "action": "shell", "resource": "*/.ssh/*", "effect": "deny" },
+    { "action": "shell", "resource": "*mihomo/config*", "effect": "deny" },
+    { "action": "shell", "resource": "*naive/config.json*", "effect": "deny" },
+    { "action": "shell", "resource": "*PRIVATE KEY*", "effect": "deny" }
+  ],
   "lsp": {
     "pyright": {
       "disabled": true
@@ -32,10 +54,11 @@
     "build": {
       "prompt": "{file:./prompts/build.md}",
       "permission": {
-        "edit": "allow",
-        "read": {
-          "**/.env": "ask",
-          "**/.env.*": "ask",
+        "edit": {
+          "**/.ssh/**": "deny",
+          "**/.config/mihomo/config.yml": "deny",
+          "**/.config/mihomo/config.yaml": "deny",
+          "**/.config/naive/config.json": "deny",
           "*": "allow"
         },
         "external_directory": {
@@ -53,7 +76,11 @@
           "fd *": "allow",
           "rg *": "allow",
           "sudo*": "deny",
-          "pip*": "deny"
+          "pip*": "deny",
+          "*/.ssh/*": "deny",
+          "*mihomo/config*": "deny",
+          "*naive/config.json*": "deny",
+          "*PRIVATE KEY*": "deny"
         }
       }
     },
@@ -62,11 +89,6 @@
       "mode": "primary",
       "permission": {
         "edit": "deny",
-        "read": {
-          "**/.env": "ask",
-          "**/.env.*": "ask",
-          "*": "allow"
-        },
         "external_directory": {
           "*": "ask",
           "~/.config/opencode/skills/**": "allow"
@@ -92,18 +114,17 @@
           "fd *": "allow",
           "rg *": "allow",
           "sudo*": "deny",
-          "pip*": "deny"
+          "pip*": "deny",
+          "*/.ssh/*": "deny",
+          "*mihomo/config*": "deny",
+          "*naive/config.json*": "deny",
+          "*PRIVATE KEY*": "deny"
         }
       }
     },
     "explore": {
       "permission": {
         "edit": "deny",
-        "read": {
-          "**/.env": "ask",
-          "**/.env.*": "ask",
-          "*": "allow"
-        },
         "external_directory": "ask",
         "bash": "deny"
       }
@@ -111,14 +132,13 @@
     "general": {
       "permission": {
         "edit": {
+          "**/.ssh/**": "deny",
+          "**/.config/mihomo/config.yml": "deny",
+          "**/.config/mihomo/config.yaml": "deny",
+          "**/.config/naive/config.json": "deny",
           "~/.local/share/opencode/memory/**": "allow",
           "~/.config/opencode/skills/**": "allow",
           "*": "ask"
-        },
-        "read": {
-          "**/.env": "ask",
-          "**/.env.*": "ask",
-          "*": "allow"
         },
         "external_directory": {
           "*": "ask",
@@ -146,7 +166,11 @@
           "fd *": "allow",
           "rg *": "allow",
           "sudo*": "deny",
-          "pip*": "deny"
+          "pip*": "deny",
+          "*/.ssh/*": "deny",
+          "*mihomo/config*": "deny",
+          "*naive/config.json*": "deny",
+          "*PRIVATE KEY*": "deny"
         }
       }
     },
@@ -156,11 +180,6 @@
       "prompt": "You are a vision subagent. Analyze the images the user provides: describe their content, extract text (OCR), interpret charts, diagrams, screenshots and UI. Answer questions about the images. Reply in the user's language. You are read-only: do not modify files or run commands.",
       "permission": {
         "edit": "deny",
-        "read": {
-          "**/.env": "ask",
-          "**/.env.*": "ask",
-          "*": "allow"
-        },
         "external_directory": "ask",
         "bash": "deny"
       }
@@ -200,10 +219,11 @@
       "mode": "primary",
       "prompt": "{file:./prompts/composer.md}",
       "permission": {
-        "edit": "allow",
-        "read": {
-          "**/.env": "ask",
-          "**/.env.*": "ask",
+        "edit": {
+          "**/.ssh/**": "deny",
+          "**/.config/mihomo/config.yml": "deny",
+          "**/.config/mihomo/config.yaml": "deny",
+          "**/.config/naive/config.json": "deny",
           "*": "allow"
         },
         "external_directory": {
@@ -221,7 +241,11 @@
           "fd *": "allow",
           "rg *": "allow",
           "sudo*": "deny",
-          "pip*": "deny"
+          "pip*": "deny",
+          "*/.ssh/*": "deny",
+          "*mihomo/config*": "deny",
+          "*naive/config.json*": "deny",
+          "*PRIVATE KEY*": "deny"
         }
       }
     }
