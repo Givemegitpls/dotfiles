@@ -4,6 +4,7 @@ local packages = {
 	"yazi-rs/plugins:full-border",
 	"boydaihungst/gvfs",
 	"XYenon/clipboard",
+	"Givemegitpls/gio-paste",
 }
 
 local function install_if_not_exists(package, ya_report)
@@ -49,7 +50,12 @@ local function apply_plugin_aliases()
 	local plugins_dir = config_home() .. "/plugins"
 
 	for alias_name, real_name in pairs(plugin_aliases) do
-		os.execute("ln -sfn " .. sh_quote("./" .. real_name .. ".yazi") .. " " .. sh_quote(plugins_dir .. "/" .. alias_name .. ".yazi"))
+		os.execute(
+			"ln -sfn "
+				.. sh_quote("./" .. real_name .. ".yazi")
+				.. " "
+				.. sh_quote(plugins_dir .. "/" .. alias_name .. ".yazi")
+		)
 	end
 
 	local handle = io.popen("ls -1A " .. sh_quote(plugins_dir) .. " 2>/dev/null")
