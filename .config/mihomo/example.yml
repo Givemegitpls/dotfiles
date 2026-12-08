@@ -83,12 +83,13 @@ proxies:
 
 proxy-groups:
   - name: PROXY
-    type: fallback
+    type: url-test
     proxies:
       - wg
       - vless
       - naive
     url: https://cp.cloudflare.com
+    tolerance: 50
     interval: 300
     timeout: 5000
     lazy: true
