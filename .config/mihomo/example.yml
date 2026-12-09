@@ -67,6 +67,7 @@ proxies:
       short-id: changeme
   - name: wg
     type: wireguard
+    udp: true
     server: host
     port: port
     ip: your_ip
@@ -98,6 +99,9 @@ proxy-groups:
 rules:
   # DNS из локалки наружу — напрямую (sing-box: port 53 udp -> direct)
   - DST-PORT,53,DIRECT,udp
+
+  # Discord — TCP/домены
+  - GEOSITE,discord,PROXY
 
   # Русские TLD -> direct
   - DOMAIN-SUFFIX,ru,DIRECT
